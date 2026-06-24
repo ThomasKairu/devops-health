@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS audit_events (
 CREATE INDEX IF NOT EXISTS idx_users_email_lower ON users (lower(email));
 CREATE INDEX IF NOT EXISTS idx_servers_owner_status ON servers (owner_id, status);
 CREATE INDEX IF NOT EXISTS idx_servers_owner_environment ON servers (owner_id, environment);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_servers_owner_hostname_unique ON servers (owner_id, hostname);
 CREATE INDEX IF NOT EXISTS idx_servers_last_seen ON servers (last_seen_at DESC);
 CREATE INDEX IF NOT EXISTS idx_metric_samples_server_time ON metric_samples (server_id, sampled_at DESC);
 CREATE INDEX IF NOT EXISTS idx_metric_samples_owner_time ON metric_samples (owner_id, sampled_at DESC);

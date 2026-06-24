@@ -30,7 +30,12 @@ async function main() {
     const inserted = await client.query<{ id: string }>(
       `INSERT INTO servers (owner_id, name, hostname, region, environment, service_tier, status, health_score, cpu_percent, memory_percent, disk_percent, latency_ms, uptime_seconds, last_seen_at)
        VALUES ($1, $2, $3, $4, $5, $6, 'healthy', 92, 22, 44, 51, 80, 86400, now())
-       ON CONFLICT DO NOTHING
+       ON CONFLICT (owner_id, hostname) DO UPDATE
+       SET name = excluded.name,
+           region = excluded.region,
+           environment = excluded.environment,
+           service_tier = excluded.service_tier,
+           updated_at = now()
        RETURNING id`,
       [ownerId, name, hostname, region, environment, serviceTier]
     );
