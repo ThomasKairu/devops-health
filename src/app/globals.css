@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ops-ink text-slate-100 antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.ops-grid {
+  background-image:
+    linear-gradient(rgba(106, 167, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 167, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
