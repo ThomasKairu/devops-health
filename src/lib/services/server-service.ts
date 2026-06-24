@@ -18,7 +18,7 @@ export async function listUserServers(ownerId: string): Promise<ServerRecord[]> 
 
 export async function createUserServer(ownerId: string, actorId: string, input: ServerCreateInput): Promise<ServerRecord> {
   const server = await createServer(ownerId, input);
-  await writeAuditEvent({ ownerId, actorId, entityType: 'server', entityId: server.id, action: 'server.created', metadata: input });
+  await writeAuditEvent({ ownerId, actorId, entityType: 'server', entityId: server.id, action: 'server.created', metadata: { ...input } });
   await invalidateDashboardCache(ownerId);
   await publishUserEvent(ownerId, { type: 'server_update', serverId: server.id, action: 'created', at: new Date().toISOString() });
   return server;
@@ -26,7 +26,7 @@ export async function createUserServer(ownerId: string, actorId: string, input: 
 
 export async function updateUserServer(ownerId: string, actorId: string, serverId: string, input: Partial<ServerCreateInput>): Promise<ServerRecord> {
   const server = await updateServer(ownerId, serverId, input);
-  await writeAuditEvent({ ownerId, actorId, entityType: 'server', entityId: server.id, action: 'server.updated', metadata: input });
+  await writeAuditEvent({ ownerId, actorId, entityType: 'server', entityId: server.id, action: 'server.updated', metadata: { ...input } });
   await invalidateDashboardCache(ownerId);
   await publishUserEvent(ownerId, { type: 'server_update', serverId: server.id, action: 'updated', at: new Date().toISOString() });
   return server;

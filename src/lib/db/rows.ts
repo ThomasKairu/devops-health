@@ -1,6 +1,6 @@
 import type { IncidentRecord, ServerRecord, User } from '@/types/domain';
 
-export function mapUser(row: Record<string, unknown>): User {
+export function mapUser(row: any): User {
   return {
     id: String(row.id),
     name: String(row.name),
@@ -10,7 +10,7 @@ export function mapUser(row: Record<string, unknown>): User {
   };
 }
 
-export function mapServer(row: Record<string, unknown>): ServerRecord {
+export function mapServer(row: any): ServerRecord {
   return {
     id: String(row.id),
     ownerId: String(row.owner_id),
@@ -33,7 +33,7 @@ export function mapServer(row: Record<string, unknown>): ServerRecord {
   };
 }
 
-export function mapIncident(row: Record<string, unknown>): IncidentRecord {
+export function mapIncident(row: any): IncidentRecord {
   return {
     id: String(row.id),
     ownerId: String(row.owner_id),

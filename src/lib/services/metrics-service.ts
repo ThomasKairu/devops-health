@@ -140,7 +140,7 @@ export async function ingestMetric(ownerId: string, input: MetricSampleInput): P
         ownerId,
         serverId: input.serverId,
         serverName: currentServer.name,
-        severity: classification.severity,
+        severity: classification.severity === 'critical' ? 'critical' : 'warning',
         title: buildIncidentTitle(currentServer.name, classification),
         description: buildIncidentDescription(classification)
       });
