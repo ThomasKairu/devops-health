@@ -48,7 +48,7 @@ export function classifyServerHealth(input: HealthInput): HealthClassification {
 
   const score = calculateHealthScore(input);
   const hasCritical = reasons.some((reason) => reason.includes('critical')) || score < 35;
-  const hasWarning = reasons.length > 0 || score < 70;
+  const hasWarning = reasons.length > 0 || score < 60;
 
   if (hasCritical) {
     return { status: 'critical', severity: 'critical', healthScore: score, reasons };
