@@ -30,8 +30,8 @@ describe('incident engine', () => {
   });
 
   it('uses service tier latency thresholds instead of one generic threshold', () => {
-    const criticalTier = classifyServerHealth({ ...base, serviceTier: 'critical', latencyMs: 800 });
-    const batchTier = classifyServerHealth({ ...base, serviceTier: 'batch', latencyMs: 800 });
+    const criticalTier = classifyServerHealth({ ...base, serviceTier: 'critical', latencyMs: 1000 });
+    const batchTier = classifyServerHealth({ ...base, serviceTier: 'batch', latencyMs: 1000 });
     expect(criticalTier.status).toBe('critical');
     expect(batchTier.status).toBe('warning');
   });
